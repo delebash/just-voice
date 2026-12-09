@@ -2047,6 +2047,20 @@ attacked" and the sections after it):
 
 ---
 
+### Public website
+
+- The JustVoice site lives in [justvoice-website](https://github.com/delebash/justvoice-website).
+  Its manual Pages workflow builds the Astro pages and mirrors the app's released Help in
+  Starlight. The v0.1.0 release archive yielded 28 Help pages. — *GitHub release + local
+  site build, 2026-12-08*.
+
+### Public website
+
+- The JustVoice site lives in [justvoice-website](https://github.com/delebash/justvoice-website).
+  Its manual Pages workflow builds the Astro pages and mirrors the app's released Help in
+  Starlight. The v0.1.0 release archive yielded 28 Help pages. — *GitHub release + local
+  site build, 2026-12-08*.
+
 ## 7 · Where an AI task shows
 
 - Script never adds speakers (since 2026-10-06) — they come from the import, Discover's ＋ Add,
