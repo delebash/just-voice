@@ -15,6 +15,7 @@ import { useActiveProject } from "../stores/activeProject.js";
 import { openProjectInStudio } from "../services/openProject.js";
 import { useUiContext } from "../stores/uiContext.js";
 import { useServerStore } from "../stores/server.js";
+import splashPlate from "../assets/splash-plate.jpg";
 import AudioKeepAlive from "../components/AudioKeepAlive.vue";
 import QuickSetup from "../components/QuickSetup.vue";
 import KeyboardCheatsheet from "../components/KeyboardCheatsheet.vue";
@@ -723,14 +724,9 @@ onMounted(async () => {
     <!-- GlobalAudioPlayer died 2026-08-15 (user ruling: no fixed bottom
          bar — playback is compact and in place, .jv-audio-inline). -->
 
-    <!-- Boot splash — the PAGE is this app's (the same minimal brand plate as
-         index.html #app-boot — KEEP IN SYNC), the load group is the KIT's.
-         `warmModelId` is set by boot/jv.js's pre-mount startWarmOnBoot(); nothing
-         loading → no splash → the app just opens. JV's warm default is OFF
-         (ruling 2026-08-05), so this shows only when the user turned warm on. -->
+    <!-- The same splash artwork as index.html, with the kit's model loading controls. -->
     <div v-if="warmModelId" class="splash">
-      <img class="splash__logo" src="/justtts.svg" alt="" />
-      <div class="splash__name">JustVoice</div>
+      <img class="splash__plate" :src="splashPlate" alt="JustVoice" />
       <div class="splash__strip">
         <BootModelLoad />
       </div>

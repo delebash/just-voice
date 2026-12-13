@@ -5,7 +5,7 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1<% if (ctx.mode.cordova || ctx.mode.capacitor) { %>, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover<% } %>">
-    <link rel="icon" type="image/svg+xml" href="justtts.svg" />
+    <link rel="icon" type="image/png" href="./src/assets/app-icon.png" />
     <!-- The family's CSP (app-structure §Q.5). The page talks to its server — beside it on the
          desktop (http://127.0.0.1:17494), or a server over the network for the thin client and
          sync — so connect/img/media allow http(s) (audio and images come from the server);
@@ -18,31 +18,16 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'<% if (ctx.mode.capacitor) { %> 'wasm-unsafe-eval'<% } %>; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http: https:; media-src 'self' data: blob: http: https:; font-src 'self' data:; connect-src 'self' http: https:<% if (ctx.dev) { %> ws://localhost:* ws://127.0.0.1:*<% } %>; worker-src 'self' blob:;"
     />
-    <!-- First-paint boot plate (family pattern, adopted for F1 2026-08-05) — the
-         minimal brand plate (name + logo on the brand background, ruling 5: no
-         artwork invention), shown instantly before the JS bundle parses. The SAME
-         plate is AppShell.vue's .splash, so boot is ONE continuous image: static plate
-         → Vue splash (model load, when warm is on) → shell. KEEP the palette +
-         layout IN SYNC with styles.css .splash. App.vue removes it when it mounts
-         (the app, the dictation pill, or the connection-error screen). -->
+    <!-- First-paint splash. Keep the artwork, background and fit in sync with
+         MainLayout.vue and app.scss so the image carries through model warm-up. -->
     <style>
-      #app-boot {
-        position: fixed; inset: 0; display: flex; flex-direction: column;
-        align-items: center; justify-content: center; gap: 14px;
-        background: #fbfaf7; color: #6f6a62;
-        font: 600 21px/1.3 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-        letter-spacing: 0.04em;
-      }
-      #app-boot img { width: 56px; height: 56px; }
-      @media (prefers-color-scheme: dark) {
-        #app-boot { background: #1b1917; color: #8c857c; }
-      }
+      #app-boot { position: fixed; inset: 0; background: #101b1c; }
+      #app-boot img { display: block; width: 100%; height: 100%; object-fit: contain; }
     </style>
   </head>
   <body>
     <div id="app-boot">
-      <img src="justtts.svg" alt="" />
-      <div>JustVoice</div>
+      <img src="./src/assets/splash-plate.jpg" alt="JustVoice" />
     </div>
     <!-- quasar:entry-point -->
   </body>
