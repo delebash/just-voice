@@ -7,6 +7,9 @@ tails for anything specific to that surface.
 attribution, smart assign, show notes, …) need a provider — set one up under
 AI Settings (the sidebar page). TTS itself never needs an LLM.
 
+**JustVoice is warming a language model at startup.** Click **Continue without waiting**
+as soon as the warm-up screen appears. You can use JustVoice while the model loads.
+
 **Mastering or export answers 503 — "FFmpeg isn't installed".** The app has no
 FFmpeg yet. Click **Install** on **AI Settings → FFmpeg** — the app downloads its
 own copy; no restart is needed. Everything that muxes or masters audio depends
