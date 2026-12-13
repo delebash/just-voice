@@ -24,6 +24,7 @@ import KeyboardCheatsheet from "../components/KeyboardCheatsheet.vue";
 // whole app, opened by `jv:engine-terms` (services/engineTerms.js).
 import EngineTermsDialog from "../components/EngineTermsDialog.vue";
 import { AiSetupOffer, AiStatusButton, BootModelLoad, HelpDrawer, HelpTrigger, LlmUiHosts, TitleBar, openExternal, pushToast, refreshRunnerModels, shellMenuLabels, shellTrayLabels, useAiTasksNav, useAiTasksStore, useModelApply, useRunnerModels, warmModelId } from "@delebash/ui";
+import { Icon, openHelp } from "@delebash/ui";
 import { onShellEvent, setContextMenuLabels, setTrayLabels } from "../services/native.js";
 import { readPref, writePref } from "../services/prefs.js";
 import { projectKind } from "../services/projectKinds.js";
@@ -534,6 +535,13 @@ onMounted(async () => {
           <span class="jv-sidebar__icon">{{ v.icon || '·' }}</span>
           <span class="jv-sidebar__label">{{ v.label }}</span>
         </a>
+        <button
+          type="button" class="jv-sidebar__nav jv-sidebar__nav--btn" data-panel-toggle
+          @click="openHelp('getting-started')"
+        >
+          <span class="jv-sidebar__icon"><Icon name="Help" :size="18" /></span>
+          <span class="jv-sidebar__label">{{ t("kit.nav.help") }}</span>
+        </button>
       </div>
 
       <!-- Pinned foot — the version line only (not nav). -->

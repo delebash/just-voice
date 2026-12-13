@@ -1,6 +1,6 @@
 {
   "name": "justvoice-server",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "JustVoice's Node server — Hono on the family kit, run by the desktop app in a utilityProcess, headless as `justvoice-server serve`, or `npm run server` in a checkout. Its own package because the packaged app installs only what src-electron/package.json names (app-structure §Q.3).",

@@ -1,7 +1,7 @@
 {
   "name": "justvoice",
   "repository": "https://github.com/delebash/just-voice",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "An open-source TTS server built for audiobook production, useful for any TTS workload.",
   "productName": "JustVoice",
   "license": "MIT",

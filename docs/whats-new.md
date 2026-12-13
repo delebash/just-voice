@@ -1,5 +1,9 @@
 # What's new
 
+## v0.1.2
+
+- **Help** in the sidebar opens Getting Started.
+
 ## v0.1.1
 
 - The sidebar uses the new neon **JV** logo from the startup artwork.
