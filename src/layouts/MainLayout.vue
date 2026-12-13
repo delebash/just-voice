@@ -15,6 +15,7 @@ import { useActiveProject } from "../stores/activeProject.js";
 import { openProjectInStudio } from "../services/openProject.js";
 import { useUiContext } from "../stores/uiContext.js";
 import { useServerStore } from "../stores/server.js";
+import appMark from "../assets/app-icon.png";
 import splashPlate from "../assets/splash-plate.jpg";
 import AudioKeepAlive from "../components/AudioKeepAlive.vue";
 import QuickSetup from "../components/QuickSetup.vue";
@@ -481,7 +482,7 @@ onMounted(async () => {
     <!-- Left sidebar — 4-lane structure (plan Q4) — in the layout's drawer. -->
     <q-drawer v-model="drawerOpen" side="left" show-if-above :width="railWidth || 1" :breakpoint="PHONE_WIDTH">
     <aside ref="railEl" class="jv-sidebar">
-      <div class="jv-sidebar__brand" title="JustVoice">JV</div>
+      <img class="jv-sidebar__brand" :src="appMark" alt="JustVoice" />
 
       <!-- Scrollable middle: ALL the nav scrolls together (user QC ruling
            2026-08-06 — AI tasks/Labs/Settings sat outside the scroll "for

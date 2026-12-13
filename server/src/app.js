@@ -341,6 +341,7 @@ export async function createApp(dataDir = null) {
   // samples.
   await installLlm(app, {
     db: getDb(),
+    sourceRoot: SOURCE_ROOT,
     featureCatalog: FEATURE_CATALOG,
     // Every JV action as a template row + the preset library the rows run on (one-source:
     // presets own every tunable) + per-row Lab samples. Insert-if-missing.

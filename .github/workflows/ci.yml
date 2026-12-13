@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          path: JustVioce
+          path: app
       - uses: actions/checkout@v7
         with:
           repository: delebash/just-core
@@ -35,8 +35,8 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: |
-            JustVioce/package-lock.json
-            JustVioce/src-electron/package-lock.json
+            app/package-lock.json
+            app/src-electron/package-lock.json
             just-core/packages/core/package-lock.json
             just-sqlite-sync/package-lock.json
       - name: Install the kit's server deps
@@ -46,16 +46,16 @@ jobs:
         working-directory: just-sqlite-sync
         run: npm ci --omit=dev
       - name: Install deps
-        working-directory: JustVioce
+        working-directory: app
         run: npm ci
       - name: Biome
-        working-directory: JustVioce
+        working-directory: app
         run: npx biome check .
       - name: Unit tests
-        working-directory: JustVioce
+        working-directory: app
         run: npm run test:unit
       - name: Build renderer
-        working-directory: JustVioce
+        working-directory: app
         run: node node_modules/@quasar/app-vite/bin/quasar.js build
 
   # ── Node server ───────────────────────────────────────────────────────────
@@ -65,7 +65,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          path: JustVioce
+          path: app
       - uses: actions/checkout@v7
         with:
           repository: delebash/just-core
@@ -79,8 +79,8 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: |
-            JustVioce/package-lock.json
-            JustVioce/src-electron/package-lock.json
+            app/package-lock.json
+            app/src-electron/package-lock.json
             just-core/packages/core/package-lock.json
             just-sqlite-sync/package-lock.json
       - name: Install the kit's server deps
@@ -90,13 +90,13 @@ jobs:
         working-directory: just-sqlite-sync
         run: npm ci --omit=dev
       - name: Install deps
-        working-directory: JustVioce
+        working-directory: app
         run: npm ci
       - name: Install the desktop app's deps (Electron, which the server's scripts run as Node)
-        working-directory: JustVioce/src-electron
+        working-directory: app/src-electron
         run: npm ci
       # The tests that need the audio.cpp DSP program (audiocpp_dsp) skip without it; CI has
       # no audio.cpp build.
       - name: vitest
-        working-directory: JustVioce
+        working-directory: app
         run: npm run test:server

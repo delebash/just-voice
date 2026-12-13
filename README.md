@@ -4,7 +4,7 @@ JustVoice is a desktop studio for audiobook narration and voice production. Impo
 cast the characters, direct each line, and export finished audio. It also handles game dialogue,
 podcast scripts, and dictation.
 
-[Website](https://delebash.github.io/justvoice-website/) · [Download](https://github.com/delebash/JustVoice/releases/latest) · [User guide](https://delebash.github.io/justvoice-website/docs/getting-started/)
+[Website](https://delebash.github.io/justvoice-website/) · [Download](https://github.com/delebash/just-voice/releases/latest) · [User guide](https://delebash.github.io/justvoice-website/docs/getting-started/)
 
 ## What you can do
 

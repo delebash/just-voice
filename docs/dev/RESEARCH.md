@@ -1948,6 +1948,13 @@ extraction, speakers, smart_assign, project_export, export_jobs, bulk_delete, _s
   147 ms while the first keeps serving, and quitting closes the port. The same check passed on
   JustWrite's and docgen's real apps (microphone denied there), and a packaged JustWrite with its
   fuses started, served, and ran the headless form.
+- **Slow Electron dev startup** (measured 2026-12-13, Windows, `npm run dev`, model auto-load
+  off): the static splash cleared 22.5 and 27.1 s after navigation in two runs. The Vite Node
+  profile spent 16.9 s starting filesystem watchers. `tools/take-check` has its own Python
+  environment and cache (about 4,400 directories and 39,000 files in `tools` on this checkout).
+  Excluding `tools` from Vite's renderer watcher brought splash removal to 2.0 s on two runs,
+  including one with the original server discovery and preference loading order restored.
+  JustWrite already excludes its large e2e fixtures from the same kind of watcher.
 - **The real app, on the real data** (2026-10-08, Playwright's Electron driver on the
   desktop app — the JS server, `<repo>/data`, the dev audio.cpp build `44518561`; scratchpad
   `real_render.js`, `real_synth.js`): the runtime row reads `dev · 44518561`, CUDA; Studio →

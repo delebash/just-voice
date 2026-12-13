@@ -95,7 +95,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ inputs.tag }}
-          path: JustVioce
+          path: app
 
       - name: Checkout the kit (at the commit the app was tested with)
         uses: actions/checkout@v7
@@ -117,8 +117,8 @@ jobs:
           node-version: 24 # the Node the app runs on (Electron 45 carries 24.22.1) — it moves with the Electron major
           cache: npm
           cache-dependency-path: |
-            JustVioce/package-lock.json
-            JustVioce/src-electron/package-lock.json
+            app/package-lock.json
+            app/src-electron/package-lock.json
             just-core/packages/core/package-lock.json
             just-sqlite-sync/package-lock.json
 
@@ -142,17 +142,17 @@ jobs:
         run: npm ci --omit=dev
 
       - name: Install the app (the renderer and the server/ workspace)
-        working-directory: JustVioce
+        working-directory: app
         run: npm ci
 
       - name: Install the desktop app's deps (Electron, which the server's scripts run as Node)
-        working-directory: JustVioce/src-electron
+        working-directory: app/src-electron
         run: npm ci
 
       # better-sqlite3 and koffi ship per-platform N-API prebuilds, so nothing native is compiled here;
       # Quasar's beforeBuild stages the DSP program for this platform (above).
       - name: Build the installers
-        working-directory: JustVioce
+        working-directory: app
         # Quasar's CLI run as node (app-structure §Q.6); -P never: the publish job attaches the files
         run: node node_modules/@quasar/app-vite/bin/quasar.js build -m electron -T ${{ matrix.target }} -P never
 
@@ -160,7 +160,7 @@ jobs:
       # and answer on its port with its own version before anything is kept or attached (the macOS and
       # Linux builds are never opened by hand). Linux needs a display (Xvfb) for the window.
       - name: Start the packaged app
-        working-directory: JustVioce
+        working-directory: app
         shell: bash
         run: |
           if [ "${{ matrix.target }}" = linux ]; then
@@ -173,13 +173,13 @@ jobs:
       # The server on its own through justvoice-server, as the help tells a user to start it: no window
       # and no display — it must answer with its version and serve the app's page.
       - name: Start the server on its own
-        working-directory: JustVioce
+        working-directory: app
         shell: bash
         run: node scripts/start-packaged.js --headless
 
       # No data folder named: the window and the server on its own use the app's default — one folder.
       - name: The window and the server on its own share one data folder
-        working-directory: JustVioce
+        working-directory: app
         shell: bash
         run: |
           window="node"
@@ -199,13 +199,13 @@ jobs:
         with:
           name: installers-${{ matrix.target }}
           path: |
-            JustVioce/dist/electron/Packaged/*.exe
-            JustVioce/dist/electron/Packaged/*.dmg
-            JustVioce/dist/electron/Packaged/*.zip
-            JustVioce/dist/electron/Packaged/*.AppImage
-            JustVioce/dist/electron/Packaged/*.deb
-            JustVioce/dist/electron/Packaged/*.blockmap
-            JustVioce/dist/electron/Packaged/latest*.yml
+            app/dist/electron/Packaged/*.exe
+            app/dist/electron/Packaged/*.dmg
+            app/dist/electron/Packaged/*.zip
+            app/dist/electron/Packaged/*.AppImage
+            app/dist/electron/Packaged/*.deb
+            app/dist/electron/Packaged/*.blockmap
+            app/dist/electron/Packaged/latest*.yml
           if-no-files-found: error
           retention-days: 7
 
@@ -223,7 +223,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ inputs.tag }}
-          path: JustVioce
+          path: app
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -234,10 +234,10 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: installers-linux
-          path: JustVioce/dist/electron/Packaged
+          path: app/dist/electron/Packaged
 
       - name: Open the AppImage as a user does
-        working-directory: JustVioce
+        working-directory: app
         shell: bash
         run: |
           echo "user namespaces restricted: $(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null || echo n/a)"
@@ -247,12 +247,12 @@ jobs:
           xvfb-run -a node scripts/start-packaged.js --appimage
 
       - name: Start the AppImage's server on its own
-        working-directory: JustVioce
+        working-directory: app
         shell: bash
         run: node scripts/start-packaged.js --appimage --headless
 
       - name: The AppImage and its server on its own share one data folder
-        working-directory: JustVioce
+        working-directory: app
         shell: bash
         run: |
           xvfb-run -a node scripts/start-packaged.js --appimage --default-data | tee window.log
@@ -273,7 +273,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ inputs.tag }}
-          path: JustVioce
+          path: app
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -285,10 +285,10 @@ jobs:
         with:
           pattern: installers-*
           merge-multiple: true
-          path: JustVioce/dist/electron/Packaged
+          path: app/dist/electron/Packaged
 
       - name: Attach to the release
-        working-directory: JustVioce
+        working-directory: app
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

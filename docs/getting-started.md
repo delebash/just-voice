@@ -4,7 +4,7 @@ JustVoice is a cross-platform voice-production studio. Five audiences share one 
 
 ## Installing it
 
-Download the installer for your computer from JustVoice's [releases page](https://github.com/delebash/JustVoice/releases):
+Download the installer for your computer from JustVoice's [releases page](https://github.com/delebash/just-voice/releases):
 **Windows** the `justvoice-…-win-x64.exe`, **macOS** (Intel and Apple silicon) the `.dmg`, **Linux** the `.AppImage`
 (or the `.deb`, for Debian and Ubuntu). The installers aren't signed with a publisher's certificate, so the first time:
 

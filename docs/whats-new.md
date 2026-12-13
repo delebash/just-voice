@@ -1,5 +1,11 @@
 # What's new
 
+## v0.1.1
+
+- The sidebar uses the new neon **JV** logo from the startup artwork.
+- The startup artwork fills the window, and development startup skips watching the standalone audio tools.
+- Source checkouts can find shared AI caches after a folder rename.
+
 ## v0.1.0
 
 - **Speech runtime v0.9.4-jv.7 (2026-11-10)** — audio.cpp v0.9.4 with JustVoice's changes, so the installed

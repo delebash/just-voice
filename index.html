@@ -18,11 +18,10 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'<% if (ctx.mode.capacitor) { %> 'wasm-unsafe-eval'<% } %>; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http: https:; media-src 'self' data: blob: http: https:; font-src 'self' data:; connect-src 'self' http: https:<% if (ctx.dev) { %> ws://localhost:* ws://127.0.0.1:*<% } %>; worker-src 'self' blob:;"
     />
-    <!-- First-paint splash. Keep the artwork, background and fit in sync with
-         MainLayout.vue and app.scss so the image carries through model warm-up. -->
+    <!-- First-paint splash. Keep the artwork and fit in sync with MainLayout.vue. -->
     <style>
-      #app-boot { position: fixed; inset: 0; background: #101b1c; }
-      #app-boot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+      #app-boot { position: fixed; inset: 0; z-index: 9999; overflow: hidden; background: #101b1c; }
+      #app-boot img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: fill; }
     </style>
   </head>
   <body>
